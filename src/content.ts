@@ -19,7 +19,7 @@ export const content = {
     hero: {
       eyebrow: 'Vlorë · që nga 2013',
       title: 'Auditim, kontabilitet dhe tatime për bizneset shqiptare',
-      sub: 'Firmë auditimi e licencuar. Punojmë sipas standardeve ISA dhe SNRF, në shqip dhe në anglisht.',
+      sub: 'Zyrë kontabiliteti dhe auditimi e licencuar në Vlorë. Punojmë sipas standardeve ISA dhe SNRF, në shqip dhe në anglisht.',
       ctaPrimary: 'Na shkruani në WhatsApp',
       ctaSecondary: 'Shërbimet',
       deadlinesTitle: 'Afatet e radhës',
@@ -58,7 +58,7 @@ export const content = {
         {
           id: 'accounting',
           title: 'Kontabilitet',
-          description: 'Mbajtja e kontabilitetit dhe pasqyrat financiare sipas SKK dhe SNRF.',
+          description: 'Kontabilist për biznesin tuaj: mbajtja e kontabilitetit dhe pasqyrat financiare sipas SKK dhe SNRF.',
           points: [
             'Ditarët dhe kontabiliteti dyjar',
             'Pasqyrat financiare vjetore dhe shënimet shpjeguese',
@@ -103,7 +103,7 @@ export const content = {
     },
     about: {
       title: 'Rreth nesh',
-      body: 'KEI-AL Auditing u themelua në Vlorë në vitin 2013 dhe drejtohet nga Arqile Mishtaku. Firma ka licencë për auditim ligjor dhe punon me shoqëri, OJF dhe ndërmarrje publike në të gjithë Shqipërinë.',
+      body: 'KEI-AL Auditing është zyrë kontabiliteti dhe auditimi në Vlorë, e themeluar në 2013 dhe e drejtuar nga Arqile Mishtaku. Firma ka licencë për auditim ligjor dhe punon me shoqëri, OJF dhe ndërmarrje publike në të gjithë Shqipërinë.',
       leaderName: 'Arqile Mishtaku',
       leaderRole: 'Drejtues i firmës',
       company: 'KEI-AL Auditing SH.P.K.',
@@ -192,7 +192,7 @@ export const content = {
     hero: {
       eyebrow: 'Vlorë · since 2013',
       title: 'Audit, accounting and tax for businesses in Albania',
-      sub: 'A licensed audit firm. We work to ISA and IFRS, in Albanian and English.',
+      sub: 'A licensed accounting and audit office in Vlorë. We work to ISA and IFRS, in Albanian and English.',
       ctaPrimary: 'Message us on WhatsApp',
       ctaSecondary: 'Services',
       deadlinesTitle: 'Upcoming deadlines',
@@ -231,7 +231,7 @@ export const content = {
         {
           id: 'accounting',
           title: 'Accounting',
-          description: 'Bookkeeping and financial statements under SKK and IFRS.',
+          description: 'Your business accountant: bookkeeping and financial statements under SKK and IFRS.',
           points: [
             'Journals and double-entry bookkeeping',
             'Annual financial statements and notes',
@@ -276,7 +276,7 @@ export const content = {
     },
     about: {
       title: 'About',
-      body: 'KEI-AL Auditing was founded in Vlorë in 2013 and is led by Arqile Mishtaku. The firm is licensed for statutory audit and works with companies, NGOs and public enterprises across Albania.',
+      body: 'KEI-AL Auditing is an accounting and audit office in Vlorë, founded in 2013 and led by Arqile Mishtaku. The firm is licensed for statutory audit and works with companies, NGOs and public enterprises across Albania.',
       leaderName: 'Arqile Mishtaku',
       leaderRole: 'Head of the firm',
       company: 'KEI-AL Auditing SH.P.K.',

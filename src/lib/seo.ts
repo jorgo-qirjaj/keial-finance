@@ -8,16 +8,16 @@ import { SITE_URL } from '../config';
 export const SEO: Record<Language, { path: string; title: string; description: string; locale: string }> = {
   sq: {
     path: '/',
-    title: 'KEI-AL Auditing | Auditim, Kontabilitet dhe Tatime në Vlorë',
+    title: 'Kontabilist dhe auditues ligjor në Vlorë | KEI-AL Auditing',
     description:
-      'Firmë auditimi e licencuar në Vlorë që nga 2013: auditim ligjor, kontabilitet, tatime, paga dhe këshillim biznesi për shoqëri në të gjithë Shqipërinë.',
+      'Zyrë kontabiliteti dhe auditimi në Vlorë që nga 2013: kontabilist për biznese, auditim ligjor, deklarata TVSH, paga dhe tatime. Na shkruani në WhatsApp.',
     locale: 'sq_AL',
   },
   en: {
     path: '/en/',
-    title: 'KEI-AL Auditing | Audit, Accounting and Tax in Vlorë, Albania',
+    title: 'Accountant and Statutory Auditor in Vlorë | KEI-AL Auditing',
     description:
-      'Licensed audit firm in Vlorë since 2013: statutory audit, accounting, tax, payroll and business advisory for companies across Albania.',
+      'Accounting and audit office in Vlorë since 2013: bookkeeping, statutory audit, VAT returns, payroll and tax for businesses across Albania. Message us on WhatsApp.',
     locale: 'en_US',
   },
 };

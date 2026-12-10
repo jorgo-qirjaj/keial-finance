@@ -1,7 +1,7 @@
-import { Languages, Lock, Scale, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, Languages, Lock, Scale, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { Language } from '../types';
 import { content } from '../content';
-import { NIPT } from '../config';
+import { NIPT, IEKA_URL } from '../config';
 import { BarsMotif, Card, Section, SectionHeader } from './ui';
 
 const ICONS: Record<string, LucideIcon> = { shield: ShieldCheck, scale: Scale, lock: Lock, languages: Languages };
@@ -37,6 +37,11 @@ export function About({ language }: { language: Language }) {
               </div>
             </div>
           </Card>
+          <a href={IEKA_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-leaf no-underline hover:underline">
+            <BadgeCheck size={16} strokeWidth={2} aria-hidden="true" />
+            {t.registerLink}
+            <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+          </a>
         </div>
 
         <ul className="grid min-w-0 content-start gap-4 sm:grid-cols-2">

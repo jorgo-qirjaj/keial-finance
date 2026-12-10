@@ -12,6 +12,11 @@ export const PHONE_OFFICE = '+355 33 409 839';
 export const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Lagjja+29+N%C3%ABntori%2C+Vlor%C3%AB%2C+Albania';
 export const NIPT = 'L37023201C';
 
+/** Public register of the Institute of Authorized Chartered Auditors (IEKA): Arqile Mishtaku, statutory auditor no. 74 (since 31.01.2000); KEI-AL Auditing Shpk, audit firm no. 376. */
+export const IEKA_URL = 'https://ieka.al/rregjistri/auditues-ligjor/arqile-mishtaku-74';
+export const IEKA_AUDITOR_NO = '74';
+export const IEKA_FIRM_NO = '376';
+
 /** WhatsApp chat link, optionally with a pre-filled message. */
 export function waLink(text?: string) {
   return text ? `${WHATSAPP_URL}?text=${encodeURIComponent(text)}` : WHATSAPP_URL;

@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { ArrowRight, CalendarClock, MessageCircle } from 'lucide-react';
+import { ArrowRight, BadgeCheck, CalendarClock, MessageCircle } from 'lucide-react';
 import { Language } from '../types';
 import { content } from '../content';
-import { waLink, NIPT } from '../config';
+import { waLink, NIPT, IEKA_URL } from '../config';
 import { upcomingDeadlines } from '../lib/deadlines';
 import { routeFor } from '../lib/routes';
 import { BarsMotif, Container, LinkButton } from './ui';
@@ -38,7 +38,13 @@ export function Hero({ language }: { language: Language }) {
                 <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
               </LinkButton>
             </div>
-            <p className="num mt-8 text-[13px] text-white/55">NIPT {NIPT}</p>
+            <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/60">
+              <a href={IEKA_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-white/80 no-underline hover:text-white hover:underline">
+                <BadgeCheck size={15} strokeWidth={2} className="text-leaf-bright" aria-hidden="true" />
+                {t.credential}
+              </a>
+              <span className="num">NIPT {NIPT}</span>
+            </p>
           </div>
 
           {/* Live widget: next filing dates, computed from today. */}

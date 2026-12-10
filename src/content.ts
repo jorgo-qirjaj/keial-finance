@@ -24,6 +24,7 @@ export const content = {
       ctaSecondary: 'Shërbimet',
       deadlinesTitle: 'Afatet e radhës',
       deadlinesAll: 'Të gjitha afatet',
+      credential: 'Auditues ligjor i regjistruar në IEKA, nr. 74',
       daysLeft: (n: number) => (n === 0 ? 'Sot' : n === 1 ? 'Nesër' : `${n} ditë`),
     },
     stats: [
@@ -105,10 +106,11 @@ export const content = {
       title: 'Rreth nesh',
       body: 'KEI-AL Auditing është zyrë kontabiliteti dhe auditimi në Vlorë, e themeluar në 2013 dhe e drejtuar nga Arqile Mishtaku. Firma ka licencë për auditim ligjor dhe punon me shoqëri, OJF dhe ndërmarrje publike në të gjithë Shqipërinë.',
       leaderName: 'Arqile Mishtaku',
-      leaderRole: 'Drejtues i firmës',
+      leaderRole: 'Auditues ligjor, IEKA nr. 74, që nga 2000',
+      registerLink: 'Shihni regjistrin publik të IEKA',
       company: 'KEI-AL Auditing SH.P.K.',
       points: [
-        { icon: 'shield', title: 'E licencuar', text: 'Licencë zyrtare për auditimin ligjor, sipas Ligjit nr. 25/2018.' },
+        { icon: 'shield', title: 'E regjistruar në IEKA', text: 'Shoqëri auditimi nr. 376 në Regjistrin Publik të IEKA; licencë për auditim ligjor sipas Ligjit nr. 25/2018.' },
         { icon: 'scale', title: 'Standarde ndërkombëtare', text: 'Auditim sipas ISA, raportim sipas SNRF dhe SKK.' },
         { icon: 'lock', title: 'Konfidencialitet', text: 'Të dhënat tuaja trajtohen sipas rregullave etike të profesionit.' },
         { icon: 'languages', title: 'Shqip dhe anglisht', text: 'Raporte dhe komunikim në të dyja gjuhët për partnerët e huaj.' },
@@ -199,6 +201,7 @@ export const content = {
       ctaSecondary: 'Services',
       deadlinesTitle: 'Upcoming deadlines',
       deadlinesAll: 'All deadlines',
+      credential: 'IEKA-registered statutory auditor, no. 74',
       daysLeft: (n: number) => (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days`),
     },
     stats: [
@@ -280,10 +283,11 @@ export const content = {
       title: 'About',
       body: 'KEI-AL Auditing is an accounting and audit office in Vlorë, founded in 2013 and led by Arqile Mishtaku. The firm is licensed for statutory audit and works with companies, NGOs and public enterprises across Albania.',
       leaderName: 'Arqile Mishtaku',
-      leaderRole: 'Head of the firm',
+      leaderRole: 'Statutory auditor, IEKA no. 74, since 2000',
+      registerLink: 'View the IEKA public register',
       company: 'KEI-AL Auditing SH.P.K.',
       points: [
-        { icon: 'shield', title: 'Licensed', text: 'Official statutory audit licence under Law No. 25/2018.' },
+        { icon: 'shield', title: 'Registered with IEKA', text: 'Audit firm no. 376 in the IEKA public register; licensed for statutory audit under Law No. 25/2018.' },
         { icon: 'scale', title: 'International standards', text: 'Audits under ISA; reporting under IFRS and SKK.' },
         { icon: 'lock', title: 'Confidential', text: 'Your data is handled under the profession’s code of ethics.' },
         { icon: 'languages', title: 'Albanian and English', text: 'Reports and correspondence in both languages for foreign partners.' },

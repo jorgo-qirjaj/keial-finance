@@ -134,7 +134,7 @@ export const foreignPage = {
   ],
   whyTitle: 'Why work with us',
   why: [
-    { title: 'Licensed', text: 'Licensed for statutory audit under Law No. 25/2018.' },
+    { title: 'Registered statutory auditor', text: 'Arqile Mishtaku is statutory auditor no. 74 in the IEKA public register (since 2000); KEI-AL Auditing is registered audit firm no. 376.' },
     { title: 'In English', text: 'Reports, statements and correspondence in English as well as Albanian.' },
     { title: 'One team', text: 'Audit, accounting, tax and payroll in one place, with one point of contact.' },
     { title: 'Quick to reach', text: 'Replies within the working day on WhatsApp, email or phone.' },

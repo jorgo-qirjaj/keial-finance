@@ -116,6 +116,7 @@ export const content = {
     },
     tools: {
       title: 'Kalkulatori 2026',
+      openPage: 'Hapni kalkulatorin',
       sub: 'Llogaritni pagën neto, koston e punëdhënësit ose tatimin mbi dividentin.',
       tabSalary: 'Paga',
       tabDividend: 'Dividenti',
@@ -140,6 +141,7 @@ export const content = {
     },
     deadlines: {
       title: 'Afatet tatimore',
+      openPage: 'Kalendari i afateve dhe kujtesat',
       sub: 'Afatet kryesore për çdo biznes. Ne i ndjekim për ju.',
       filters: { all: 'Të gjitha', monthly: 'Mujore', yearly: 'Vjetore' },
       monthly: 'Mujor',
@@ -289,6 +291,7 @@ export const content = {
     },
     tools: {
       title: '2026 calculator',
+      openPage: 'Open the calculator',
       sub: 'Work out net pay, employer cost or dividend tax.',
       tabSalary: 'Salary',
       tabDividend: 'Dividend',
@@ -313,6 +316,7 @@ export const content = {
     },
     deadlines: {
       title: 'Tax deadlines',
+      openPage: 'Deadline calendar and reminders',
       sub: 'The key dates for every business. We track them for you.',
       filters: { all: 'All', monthly: 'Monthly', yearly: 'Annual' },
       monthly: 'Monthly',

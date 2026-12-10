@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CalendarDays, Repeat } from 'lucide-react';
+import { ArrowRight, CalendarDays, CalendarPlus, Repeat } from 'lucide-react';
+import { routeFor } from '../lib/routes';
 import { Language } from '../types';
 import { content } from '../content';
 import { upcomingDeadlines, deadlineStatus, formatDate } from '../lib/deadlines';
@@ -9,7 +10,11 @@ import SegmentedControl from './arc/segmented-control/segmented-control';
 
 type Filter = 'all' | 'monthly' | 'yearly';
 
-export function Deadlines({ language }: { language: Language }) {
+/**
+ * `standalone`: filter + cards only, for the dedicated deadlines page.
+ * Otherwise a home-page section with a heading and a link to that page.
+ */
+export function Deadlines({ language, standalone = false }: { language: Language; standalone?: boolean }) {
   const c = content[language];
   const t = c.deadlines;
   const reduce = useReducedMotion();
@@ -17,25 +22,21 @@ export function Deadlines({ language }: { language: Language }) {
   const next = useMemo(() => Object.fromEntries(upcomingDeadlines(c).map((d) => [d.key, d])), [c]);
   const items = t.items.filter((i) => filter === 'all' || i.freq === filter);
 
-  return (
-    <Section id="deadlines" className="bg-white border-y border-rule">
-      <SectionHeader
-        title={t.title}
-        sub={t.sub}
-        action={
-          <SegmentedControl
-            label={t.title}
-            options={[
-              { value: 'all', label: t.filters.all },
-              { value: 'monthly', label: t.filters.monthly },
-              { value: 'yearly', label: t.filters.yearly },
-            ]}
-            value={filter}
-            onValueChange={(v) => setFilter(v as Filter)}
-          />
-        }
-      />
+  const page = routeFor('deadlines', language);
+  const filterControl = (
+    <SegmentedControl
+      label={t.title}
+      options={[
+        { value: 'all', label: t.filters.all },
+        { value: 'monthly', label: t.filters.monthly },
+        { value: 'yearly', label: t.filters.yearly },
+      ]}
+      value={filter}
+      onValueChange={(v) => setFilter(v as Filter)}
+    />
+  );
 
+  const grid = (
       <motion.ul layout={!reduce} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence initial={false} mode="popLayout">
           {items.map((item) => {
@@ -77,6 +78,28 @@ export function Deadlines({ language }: { language: Language }) {
           })}
         </AnimatePresence>
       </motion.ul>
+  );
+
+  if (standalone) {
+    return (
+      <div id="deadlines">
+        <div className="mb-6">{filterControl}</div>
+        {grid}
+      </div>
+    );
+  }
+
+  return (
+    <Section id="deadlines" className="bg-white border-y border-rule">
+      <SectionHeader title={t.title} sub={t.sub} action={filterControl} />
+      {grid}
+      {page && (
+        <a href={page.path} className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-medium text-ink no-underline hover:underline">
+          <CalendarPlus size={17} strokeWidth={1.75} aria-hidden="true" />
+          {t.openPage}
+          <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+        </a>
+      )}
     </Section>
   );
 }

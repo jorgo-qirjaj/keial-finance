@@ -4,6 +4,7 @@ import { Language } from '../types';
 import { content } from '../content';
 import { waLink, NIPT } from '../config';
 import { upcomingDeadlines } from '../lib/deadlines';
+import { routeFor } from '../lib/routes';
 import { BarsMotif, Container, LinkButton } from './ui';
 import { DeadlineRow } from './DeadlineRow';
 
@@ -47,7 +48,7 @@ export function Hero({ language }: { language: Language }) {
                 <CalendarClock size={18} strokeWidth={1.75} className="text-leaf" aria-hidden="true" />
                 {t.deadlinesTitle}
               </h2>
-              <a href="#deadlines" className="inline-flex items-center gap-1 text-[13px] text-sub no-underline hover:text-ink">
+              <a href={routeFor('deadlines', language)?.path ?? '#deadlines'} className="inline-flex items-center gap-1 text-[13px] text-sub no-underline hover:text-ink">
                 {t.deadlinesAll}
                 <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
               </a>

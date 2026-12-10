@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!--
-      Albanian values below are the defaults. scripts/prerender.mjs writes /index.html (Albanian) and
-      /en/index.html (English) from this file, swapping the language-specific tags and filling #root.
+      Albanian home-page values below are the defaults. scripts/prerender.mjs writes one HTML file per route
+      in src/lib/routes.ts from this template, swapping each page's head tags and filling #root.
     -->
     <title>Kontabilist dhe auditues ligjor në Vlorë | KEI-AL Auditing</title>
     <meta name="description" content="Zyrë kontabiliteti dhe auditimi në Vlorë që nga 2013: kontabilist për biznese, auditim ligjor, deklarata TVSH, paga dhe tatime. Na shkruani në WhatsApp." />
@@ -16,8 +16,10 @@
     <link rel="alternate" hreflang="x-default" href="https://kei.al/" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 
-    <link rel="icon" type="image/jpeg" href="images/logokeial-1.jpg">
-    <link rel="apple-touch-icon" href="images/logokeial-1.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#14213D">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

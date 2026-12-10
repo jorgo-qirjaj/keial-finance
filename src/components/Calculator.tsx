@@ -3,7 +3,9 @@ import { Language } from '../types';
 import { content } from '../content';
 import { salaryBreakdown, dividendBreakdown, RATES_2026 } from '../lib/tax';
 import { formatLek, numberLocale } from '../lib/format';
+import { ArrowRight } from 'lucide-react';
 import { Card, Section, SectionHeader } from './ui';
+import { routeFor } from '../lib/routes';
 import SegmentedControl from './arc/segmented-control/segmented-control';
 import { Input } from './arc/input/input';
 import { Slider } from './arc/slider/slider';
@@ -75,7 +77,11 @@ function Kpi({ label, value, language, emphasis = false }: { label: string; valu
   );
 }
 
-export function Calculator({ language }: { language: Language }) {
+/**
+ * `standalone`: the tool alone, for the dedicated calculator page (which supplies its own heading).
+ * Otherwise a home-page section with a heading and a link to that page.
+ */
+export function Calculator({ language, standalone = false }: { language: Language; standalone?: boolean }) {
   const t = content[language].tools;
   const [mode, setMode] = useState<Mode>('salary');
   const [amounts, setAmounts] = useState<Record<Mode, number>>({ salary: 80_000, dividend: 1_000_000 });
@@ -88,10 +94,8 @@ export function Calculator({ language }: { language: Language }) {
   const fmt = (n: number) => formatLek(n, language);
 
 
-  return (
-    <Section id="calculator">
-      <SectionHeader title={t.title} sub={t.sub} />
-
+  const page = routeFor('calculator', language);
+  const tool = (
       <Card className="overflow-hidden">
         <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
           {/* Inputs */}
@@ -178,6 +182,23 @@ export function Calculator({ language }: { language: Language }) {
           </div>
         </div>
       </Card>
+  );
+
+  if (standalone) return <div id="calculator">{tool}</div>;
+
+  return (
+    <Section id="calculator">
+      <SectionHeader
+        title={t.title}
+        sub={t.sub}
+        action={page && (
+          <a href={page.path} className="inline-flex items-center gap-1.5 text-[15px] font-medium text-ink no-underline hover:underline">
+            {t.openPage}
+            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+          </a>
+        )}
+      />
+      {tool}
     </Section>
   );
 }

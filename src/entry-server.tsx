@@ -1,10 +1,11 @@
 import { renderToString } from 'react-dom/server';
 import App from './App';
-import { Language } from './types';
+import { Route } from './lib/routes';
 
-export { SEO, canonicalUrl } from './lib/seo';
+export { ROUTES, absoluteUrl, alternates } from './lib/routes';
+export { deadlinesCalendar } from './lib/ics';
 
-/** Renders the whole page to HTML for one language. Used only at build time by scripts/prerender.mjs. */
-export function render(language: Language) {
-  return renderToString(<App initialLanguage={language} />);
+/** Renders one page to HTML. Used only at build time by scripts/prerender.mjs. */
+export function render(route: Route) {
+  return renderToString(<App initialRoute={route} />);
 }

@@ -3,46 +3,44 @@ import { MessageCircle, Phone } from 'lucide-react';
 import { Language } from './types';
 import { content } from './content';
 import { PHONE_MOBILE, waLink } from './config';
-import { SEO, canonicalUrl } from './lib/seo';
+import { Route, absoluteUrl, counterpart } from './lib/routes';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Services } from './components/Services';
-import { About } from './components/About';
-import { Calculator } from './components/Calculator';
-import { Deadlines } from './components/Deadlines';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { CalculatorPage } from './pages/CalculatorPage';
+import { DeadlinesPage } from './pages/DeadlinesPage';
+import { ForeignPage } from './pages/ForeignPage';
 
 /**
- * Albanian lives at /, English at /en/. Both are pre-rendered to static HTML at build time
- * (scripts/prerender.mjs), so `initialLanguage` comes from the page's address.
+ * One app for every page. Each route is pre-rendered to its own static HTML file at build time
+ * (scripts/prerender.mjs); `initialRoute` comes from the page's address.
  */
-export default function App({ initialLanguage }: { initialLanguage: Language }) {
-  const [language, setLanguage] = useState<Language>(initialLanguage);
+export default function App({ initialRoute }: { initialRoute: Route }) {
+  const [route, setRoute] = useState<Route>(initialRoute);
+  const language = route.lang;
   const c = content[language];
 
-  // When the visitor switches language, move to that language's address and update the head to match.
+  // Switching language moves to the same page in the other language (or its home page).
+  const setLanguage = (lang: Language) => setRoute((r) => counterpart(r, lang));
+
   useEffect(() => {
-    const seo = SEO[language];
-    if (window.location.pathname !== seo.path || window.location.search) {
-      window.history.replaceState(null, '', seo.path + window.location.hash);
+    if (window.location.pathname !== route.path || window.location.search) {
+      window.history.replaceState(null, '', route.path + window.location.hash);
     }
     document.documentElement.lang = language;
-    document.title = seo.title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', seo.description);
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl(language));
-  }, [language]);
+    document.title = route.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', route.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', absoluteUrl(route));
+  }, [route, language]);
 
   return (
     <>
-      <Header language={language} setLanguage={setLanguage} />
+      <Header route={route} setLanguage={setLanguage} />
       <main>
-        <Hero language={language} />
-        <Services language={language} />
-        <About language={language} />
-        <Calculator language={language} />
-        <Deadlines language={language} />
-        <Contact language={language} />
+        {route.key === 'home' && <HomePage language={language} />}
+        {route.key === 'calculator' && <CalculatorPage route={route} />}
+        {route.key === 'deadlines' && <DeadlinesPage route={route} />}
+        {route.key === 'foreign' && <ForeignPage route={route} />}
       </main>
       <Footer language={language} />
 
